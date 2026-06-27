@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة إدارة طموح - النسخة النهائية</title>
+  <title>منصة إدارة طموح - النسخة المطورة</title>
   
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -14,50 +14,55 @@
   <style>
     :root {
       --navy-main: #0b1a30;
-      --navy-light: #162c4c;
+      --navy-light: #1c3659;
       --orange-main: #ff6600;
       --orange-hover: #e05500;
-      --bg-light: #f4f7f6;
+      --bg-light: #f0f4f8;
       --text-gray: #495057;
-      --card-shadow: 0 8px 24px rgba(11, 26, 48, 0.08);
+      --card-shadow: 0 10px 30px rgba(11, 26, 48, 0.05);
+      --glass-bg: rgba(11, 26, 48, 0.95);
     }
 
     body { font-family: 'Cairo', sans-serif; background-color: var(--bg-light); color: var(--navy-main); }
 
-    .navbar-brand-custom { font-weight: 800; font-size: 1.6rem; color: #fff !important; display: flex; align-items: center; gap: 10px; }
+    /* Navbar Modernization */
+    .top-nav { 
+        background: var(--glass-bg); 
+        backdrop-filter: blur(10px);
+        padding: 1rem 0; 
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+        border-bottom: 3px solid var(--orange-main);
+    }
+    .navbar-brand-custom { font-weight: 800; font-size: 1.8rem; color: #fff !important; display: flex; align-items: center; gap: 10px; text-decoration: none;}
     .navbar-brand-custom span { color: var(--orange-main); }
-    .top-nav { background: linear-gradient(90deg, var(--navy-main), var(--navy-light)); padding: 1rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    .nav-pills .nav-link { color: #fff; opacity: 0.7; font-weight: 600; border-radius: 10px; margin: 0 5px; transition: all 0.3s; padding: 10px 20px;}
-    .nav-pills .nav-link:hover { opacity: 1; background-color: rgba(255,255,255,0.1); }
-    .nav-pills .nav-link.active { background-color: var(--orange-main); opacity: 1; color: white !important;}
+    .nav-pills .nav-link { color: #fff; opacity: 0.7; font-weight: 600; border-radius: 8px; margin: 0 5px; transition: all 0.3s; padding: 10px 20px;}
+    .nav-pills .nav-link:hover { opacity: 1; background-color: rgba(255, 102, 0, 0.1); color: var(--orange-main) !important;}
+    .nav-pills .nav-link.active { background-color: var(--orange-main); opacity: 1; color: white !important; box-shadow: 0 4px 10px rgba(255, 102, 0, 0.3);}
 
-    .applicant-card { background: #fff; border-radius: 16px; border: none; box-shadow: var(--card-shadow); transition: transform 0.3s ease; display: flex; flex-direction: column; height: 100%; overflow: hidden;}
-    .applicant-card:hover { transform: translateY(-5px); }
-    .card-header-app { background-color: var(--navy-main); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--orange-main); }
-    .card-header-app h4 { margin: 0; font-weight: 700; font-size: 1.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
-    .age-badge { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+    /* Cards Enhancement */
+    .applicant-card { background: #fff; border-radius: 16px; border: 1px solid rgba(0,0,0,0.05); box-shadow: var(--card-shadow); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; height: 100%; overflow: hidden;}
+    .applicant-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(11, 26, 48, 0.1); }
+    .card-header-app { background: linear-gradient(135deg, var(--navy-main), var(--navy-light)); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid var(--orange-main); }
+    .card-header-app h4 { margin: 0; font-weight: 700; font-size: 1.25rem; }
     
-    .card-body-app { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; gap: 15px; }
-    
-    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 0.9rem; }
-    .info-item { display: flex; align-items: center; gap: 8px; color: var(--text-gray); }
-    .info-item i { color: var(--orange-main); width: 16px; text-align: center; }
-    
-    .text-box { background: #f8f9fa; border-right: 3px solid var(--navy-light); padding: 12px; border-radius: 8px; font-size: 0.9rem; color: var(--text-gray); }
-    .text-box strong { color: var(--navy-main); display: block; margin-bottom: 5px; font-size: 0.85rem; }
+    /* Inputs & Forms */
+    .form-control, .form-select { border: 2px solid #e2e8f0; border-radius: 10px; padding: 12px; transition: 0.3s; font-size: 0.95rem; }
+    .form-control:focus, .form-select:focus { border-color: var(--orange-main); box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.1); }
+    .form-label { color: var(--navy-light); margin-bottom: 6px; }
 
-    .action-area { background: #fff; padding: 20px; border-top: 1px solid #eee; }
-    .btn-accept { background: var(--orange-main); color: white; border: none; border-radius: 10px; font-weight: 700; padding: 12px; transition: 0.3s; width: 100%; }
-    .btn-accept:hover { background: var(--orange-hover); color: white; transform: scale(1.02); }
+    /* Buttons */
+    .btn-accept { background: var(--orange-main); color: white; border: none; border-radius: 10px; font-weight: 700; padding: 12px; transition: 0.3s; width: 100%; box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2); }
+    .btn-accept:hover { background: var(--orange-hover); color: white; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 102, 0, 0.3); }
 
-    .pdf-preview { background: #fff; padding: 40mm 20mm; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); position: relative; min-height: 297mm; }
-    .pdf-header { text-align: center; border-bottom: 2px solid var(--navy-main); padding-bottom: 15px; margin-bottom: 30px; }
-    .pdf-header h2 { color: var(--navy-main); font-weight: 800; margin: 0; }
-    .pdf-title-sub { color: var(--orange-main); font-weight: 700; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
-    .pdf-content-box { background: #fafafa; border: 1px solid #e0e0e0; padding: 15px; border-radius: 6px; min-height: 80px; white-space: pre-line; margin-top: 10px; }
+    /* PDF View Refinement */
+    .pdf-preview { background: #fff; padding: 30mm 20mm; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); position: relative; min-height: 297mm; border: 1px solid #eee; }
+    .pdf-header { text-align: center; border-bottom: 3px solid var(--navy-main); padding-bottom: 20px; margin-bottom: 30px; position: relative; }
+    .pdf-header h2 { color: var(--navy-main); font-weight: 800; margin: 0; font-size: 2.2rem; }
+    .pdf-title-sub { color: var(--orange-main); font-weight: 700; margin-top: 25px; border-bottom: 2px dashed #eee; padding-bottom: 8px; font-size: 1.2rem; }
+    .pdf-content-box { background: #f8fafc; border-right: 4px solid var(--navy-light); padding: 15px; border-radius: 6px; min-height: 60px; white-space: pre-line; margin-top: 10px; font-size: 0.95rem; color: #334155; }
 
-    .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--orange-main); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 20px auto; }
-    @keyframes spin { 0 slow { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--orange-main); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 30px auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   </style>
 </head>
 <body>
@@ -69,10 +74,10 @@
       </a>
       <ul class="nav nav-pills" id="pills-tab" role="tablist">
         <li class="nav-item" role="presentation">
-          <button class="nav-link active" onclick="switchTab('applicants')"><i class="fa-solid fa-users-viewfinder me-1"></i> تسيير المترشحين</button>
+          <button class="nav-link active" id="tab-applicants" onclick="requestTabSwitch('applicants')"><i class="fa-solid fa-users-viewfinder me-1"></i> تسيير المترشحين</button>
         </li>
         <li class="nav-item" role="presentation">
-          <button class="nav-link" onclick="switchTab('meetings')"><i class="fa-solid fa-clipboard-list me-1"></i> المتابعة والتقييم</button>
+          <button class="nav-link" id="tab-meetings" onclick="requestTabSwitch('meetings')"><i class="fa-solid fa-clipboard-list me-1"></i> المتابعة والتقييم</button>
         </li>
       </ul>
     </div>
@@ -83,12 +88,12 @@
     <div id="section-applicants">
       <div class="d-flex justify-content-between align-items-center mb-4">
         <h3 class="fw-bold" style="color: var(--navy-main);"><i class="fa-solid fa-inbox text-warning me-2"></i> طلبات الانضمام (الردود)</h3>
-        <button class="btn btn-outline-secondary btn-sm rounded-pill" onclick="loadApplicants()"><i class="fa-solid fa-rotate-right me-1"></i> مزامنة جديدة</button>
+        <button class="btn btn-outline-secondary btn-sm rounded-pill fw-bold" onclick="loadApplicants()"><i class="fa-solid fa-rotate-right me-1"></i> مزامنة البيانات</button>
       </div>
 
       <div id="loading" class="text-center py-5">
         <div class="loader"></div>
-        <p class="text-muted fw-bold mt-2">جاري استيراد البيانات من الشيت الرئيسي...</p>
+        <p class="text-muted fw-bold mt-2">جاري استيراد البيانات بأمان...</p>
       </div>
       
       <div id="applicants-list" class="row g-4 d-none"></div>
@@ -97,55 +102,94 @@
     <div id="section-meetings" class="d-none">
       <div class="row g-4">
         
-        <div class="col-lg-4">
+        <div class="col-lg-5">
           <div class="applicant-card p-4 sticky-top" style="top: 20px;">
-            <h4 class="mb-4 fw-bold" style="color: var(--navy-main);"><i class="fa-solid fa-pen-to-square text-warning me-2"></i> تدوين اجتماع جديد</h4>
+            <h4 class="mb-4 fw-bold" style="color: var(--navy-main);"><i class="fa-solid fa-pen-to-square text-warning me-2"></i> تدوين تقرير جديد</h4>
             <form id="meetingForm" onsubmit="handleMeetingSubmit(event)">
-              <div class="mb-3">
-                <label class="form-label text-muted small fw-bold">مسؤول المتابعة</label>
-                <input type="text" id="evaluatorName" class="form-control bg-light" required placeholder="الاسم الكامل">
+              <div class="row mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold">مسؤول الجلسة</label>
+                  <input type="text" id="evaluatorName" class="form-control" required placeholder="الاسم الكامل">
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold">الفرع / الفوج</label>
+                  <select id="squadName" class="form-select" required>
+                    <option value="" disabled selected>اختر الفوج...</option>
+                    <option value="المونتاج">🎬 المونتاج</option>
+                    <option value="التصميم">🎨 التصميم</option>
+                    <option value="الميديا">📱 الميديا</option>
+                    <option value="التقني">💻 التقني</option>
+                    <option value="المتطوعين">🤝 المتطوعين</option>
+                  </select>
+                </div>
               </div>
-              <div class="mb-3">
-                <label class="form-label text-muted small fw-bold">الفوج المستهدف</label>
-                <input type="text" id="squadName" class="form-control bg-light" required placeholder="مثال: فوج المونتاج">
+              
+              <div class="row mb-3">
+                <div class="col-6">
+                  <label class="form-label small fw-bold text-success"><i class="fa-solid fa-check me-1"></i> الحضور</label>
+                  <textarea id="attendancePresent" class="form-control" rows="2" spellcheck="true" lang="ar" placeholder="أسماء الحاضرين..."></textarea>
+                </div>
+                <div class="col-6">
+                  <label class="form-label small fw-bold text-danger"><i class="fa-solid fa-xmark me-1"></i> الغياب</label>
+                  <textarea id="attendanceAbsent" class="form-control" rows="2" spellcheck="true" lang="ar" placeholder="أسماء الغائبين..."></textarea>
+                </div>
               </div>
+
               <div class="mb-3">
-                <label class="form-label text-muted small fw-bold">سجل الحضور والغياب</label>
-                <textarea id="attendance" class="form-control bg-light" rows="3" required placeholder="قائمة الحاضرين والغائبين..."></textarea>
+                <label class="form-label small fw-bold"><i class="fa-regular fa-comments me-1"></i> أجندة ومحاور الاجتماع</label>
+                <textarea id="agenda" class="form-control" rows="2" required spellcheck="true" lang="ar" placeholder="ما الذي تم مناقشته؟..."></textarea>
               </div>
+
               <div class="mb-4">
-                <label class="form-label text-muted small fw-bold">القرارات والملاحظات</label>
-                <textarea id="notes" class="form-control bg-light" rows="4" required placeholder="أهم مخرجات الاجتماع والخطوات القادمة..."></textarea>
+                <label class="form-label small fw-bold"><i class="fa-solid fa-gavel me-1"></i> القرارات والمهام القادمة</label>
+                <textarea id="notes" class="form-control" rows="3" required spellcheck="true" lang="ar" placeholder="القرارات المتخذة، والمهام الموزعة..."></textarea>
               </div>
+              
               <div class="d-grid gap-2">
-                <button type="submit" class="btn btn-accept"><i class="fa-solid fa-cloud-arrow-up me-1"></i> حفظ في شيت الاجتماعات</button>
-                <button type="button" class="btn btn-dark" onclick="generatePDF()"><i class="fa-solid fa-file-pdf text-danger me-1"></i> استخراج وثيقة PDF</button>
+                <button type="submit" class="btn btn-accept"><i class="fa-solid fa-cloud-arrow-up me-1"></i> حفظ في قاعدة البيانات</button>
+                <button type="button" class="btn btn-dark fw-bold py-2" onclick="generatePDF()" style="border-radius: 10px;"><i class="fa-solid fa-file-pdf text-danger me-1"></i> استخراج PDF رسمي</button>
               </div>
             </form>
           </div>
         </div>
         
-        <div class="col-lg-8">
+        <div class="col-lg-7">
           <div id="pdf-preview" class="pdf-preview mx-auto">
             <div class="pdf-header">
               <h2>نادي طموح - Tomouh Club</h2>
-              <p class="text-muted mb-0 mt-1">تقرير اجتماع رسمي | فرع المتابعة والتقييم</p>
+              <p class="text-muted mb-0 mt-2 fw-bold" style="letter-spacing: 1px;">تـقـريـر مـتـابـعـة واجـتـمـاع رسـمـي</p>
             </div>
             
-            <div class="row mb-4" style="font-size: 1.1rem;">
+            <div class="row mb-4 bg-light p-3 rounded border" style="font-size: 1.05rem;">
               <div class="col-sm-6">
                 <p class="mb-2"><strong>التاريخ:</strong> <span id="p-date" style="color: var(--orange-main);">--/--/----</span></p>
-                <p class="mb-0"><strong>المسؤول:</strong> <span id="p-evaluator">...</span></p>
+                <p class="mb-0"><strong>مسؤول الجلسة:</strong> <span id="p-evaluator">...</span></p>
               </div>
               <div class="col-sm-6">
-                <p class="mb-0"><strong>الفوج المستهدف:</strong> <span id="p-squad">...</span></p>
+                <p class="mb-0"><strong>الفوج المستهدف:</strong> <span id="p-squad" class="badge bg-dark fs-6">...</span></p>
               </div>
             </div>
             
-            <h5 class="pdf-title-sub"><i class="fa-solid fa-users me-2"></i> سجل حضور وغياب الأعضاء:</h5>
-            <div id="p-attendance" class="pdf-content-box">...</div>
+            <h5 class="pdf-title-sub"><i class="fa-solid fa-users me-2"></i> الإحصاء والحضور:</h5>
+            <div class="row">
+                <div class="col-6">
+                    <div class="pdf-content-box" style="border-right-color: #198754;">
+                        <strong><i class="fa-solid fa-check text-success"></i> قائمة الحضور:</strong><br>
+                        <span id="p-present">...</span>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="pdf-content-box" style="border-right-color: #dc3545;">
+                        <strong><i class="fa-solid fa-xmark text-danger"></i> قائمة الغياب:</strong><br>
+                        <span id="p-absent">...</span>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="pdf-title-sub mt-4"><i class="fa-solid fa-list-ul me-2"></i> محاور النقاش والأجندة:</h5>
+            <div id="p-agenda" class="pdf-content-box">...</div>
             
-            <h5 class="pdf-title-sub mt-4"><i class="fa-solid fa-list-check me-2"></i> القرارات والملاحظات المستخلصصة:</h5>
+            <h5 class="pdf-title-sub mt-4"><i class="fa-solid fa-bullseye me-2"></i> القرارات والخطوات القادمة:</h5>
             <div id="p-notes" class="pdf-content-box">...</div>
           </div>
         </div>
@@ -156,10 +200,11 @@
   </div>
 
   <script>
-    // رابط الـ Apps Script الخارجي المربوط بالـ API للتحكم بالبيانات من غيت هاب
     const API_URL = "https://script.google.com/macros/s/AKfycbyrqrWGe54JvUwplOJ2Riqg6NJWjpusXfZpiX16o7ZwjrBDgkVQ-lKgw0wCTi4C-Hih/exec"; 
 
-    // دالة مساعدة لإرسال الطلبات إلى غوغل سكريبت بمرونة من سيرفر خارجي
+    // نظام الحماية (متغير للتأكد من تسجيل الدخول)
+    let isManagerAuthenticated = false;
+
     async function callAPI(action, data = {}) {
       const response = await fetch(API_URL, {
         method: "POST",
@@ -174,26 +219,61 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
-      loadApplicants();
-      
+      // ربط الحقول بالـ PDF مباشرة عند الكتابة
       const bind = (id, target) => document.getElementById(id).addEventListener('input', e => document.getElementById(target).innerText = e.target.value || '...');
       bind('evaluatorName', 'p-evaluator');
       bind('squadName', 'p-squad');
-      bind('attendance', 'p-attendance');
+      bind('attendancePresent', 'p-present');
+      bind('attendanceAbsent', 'p-absent');
+      bind('agenda', 'p-agenda');
       bind('notes', 'p-notes');
       
       const options = { year: 'numeric', month: 'long', day: 'numeric' };
       document.getElementById('p-date').innerText = new Date().toLocaleDateString('ar-DZ', options);
     });
 
-    function switchTab(tab) {
+    // دالة التبديل بين الأقسام مع نظام الحماية
+    function requestTabSwitch(tab) {
+      if (tab === 'applicants' && !isManagerAuthenticated) {
+        Swal.fire({
+          title: 'صلاحيات الإدارة',
+          text: 'الرجاء إدخال كلمة المرور للوصول لبيانات المترشحين',
+          input: 'password',
+          inputPlaceholder: 'كلمة المرور...',
+          icon: 'lock',
+          confirmButtonColor: '#0b1a30',
+          confirmButtonText: 'دخول',
+          showCancelButton: true,
+          cancelButtonText: 'إلغاء'
+        }).then((result) => {
+          if (result.value === 'Admin2026') { // كلمة السر هنا
+            isManagerAuthenticated = true;
+            Swal.fire({icon: 'success', title: 'تم تسجيل الدخول', timer: 1500, showConfirmButton: false});
+            executeTabSwitch(tab);
+            loadApplicants(); // تحميل البيانات فقط بعد الدخول الناجح
+          } else if (result.isConfirmed) {
+            Swal.fire({icon: 'error', title: 'كلمة المرور خاطئة', confirmButtonColor: '#ff6600'});
+          }
+        });
+      } else {
+        executeTabSwitch(tab);
+        if(tab === 'applicants' && isManagerAuthenticated && document.getElementById('applicants-list').innerHTML === "") {
+            loadApplicants();
+        }
+      }
+    }
+
+    function executeTabSwitch(tab) {
       document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
-      event.target.classList.add('active');
+      document.getElementById(`tab-${tab}`).classList.add('active');
       
       document.getElementById('section-applicants').classList.toggle('d-none', tab !== 'applicants');
       document.getElementById('section-meetings').classList.toggle('d-none', tab !== 'meetings');
     }
 
+    // تم إزالة تشغيل loadApplicants من البداية لكي لا تعمل إلا بعد كتابة الرقم السري
+    // باقي دوال جلب البيانات والقبول لم تتغير لضمان استقرار ربطك بـ Google Script
+    
     function loadApplicants() {
       document.getElementById('loading').classList.remove('d-none');
       document.getElementById('applicants-list').classList.add('d-none');
@@ -202,6 +282,7 @@
         .then(renderApplicants)
         .catch(err => {
           Swal.fire({ icon: 'error', title: 'خطأ في جلب البيانات', text: err.message });
+          document.getElementById('loading').classList.add('d-none');
         });
     }
 
@@ -219,54 +300,50 @@
       data.forEach(app => {
         let portfolioBtn = (app.portfolio === "لا يوجد" || !app.portfolio || app.portfolio.trim() === "") 
           ? `<span class="badge bg-secondary py-2 px-3">لا يوجد رابط أعمال</span>` 
-          : `<a href="${app.portfolio}" target="_blank" class="badge bg-primary text-decoration-none py-2 px-3">تصفح معرض الأعمال <i class="fa-solid fa-up-right-from-square ms-1"></i></a>`;
+          : `<a href="${app.portfolio}" target="_blank" class="badge bg-primary text-decoration-none py-2 px-3">معرض الأعمال <i class="fa-solid fa-up-right-from-square ms-1"></i></a>`;
 
         let card = `
           <div class="col-xl-4 col-lg-6 col-md-6" id="row-${app.rowId}">
             <div class="applicant-card">
               <div class="card-header-app" title="${app.name}">
-                <h4>${app.name}</h4>
-                <span class="age-badge">${app.age} سنة</span>
+                <h4 class="text-truncate">${app.name}</h4>
+                <span class="badge bg-light text-dark rounded-pill">${app.age} سنة</span>
               </div>
               
-              <div class="card-body-app">
-                <div class="info-grid">
-                  <div class="info-item" title="ولاية الإقامة"><i class="fa-solid fa-location-dot"></i> <span class="text-truncate">${app.state || '-'}</span></div>
-                  <div class="info-item" title="التخصص الدراسي"><i class="fa-solid fa-graduation-cap"></i> <span class="text-truncate">${app.major || '-'}</span></div>
-                  <div class="info-item" title="رقم الهاتف"><i class="fa-solid fa-phone"></i> <span><a href="tel:${app.phone}" class="text-decoration-none text-muted">${app.phone || '-'}</a></span></div>
-                  <div class="info-item" title="البريد الإلكتروني"><i class="fa-solid fa-envelope"></i> <span style="font-size:0.8rem; word-break: break-all;" class="text-truncate">${app.email}</span></div>
-                </div>
-
-                <hr class="m-0 text-muted" style="opacity: 0.1;">
+              <div class="card-body p-3 d-flex flex-column gap-2" style="flex-grow: 1;">
+                <div class="d-flex align-items-center text-muted small"><i class="fa-solid fa-location-dot text-warning me-2" style="width:15px"></i> ${app.state || '-'}</div>
+                <div class="d-flex align-items-center text-muted small"><i class="fa-solid fa-graduation-cap text-warning me-2" style="width:15px"></i> ${app.major || '-'}</div>
+                <div class="d-flex align-items-center text-muted small"><i class="fa-solid fa-phone text-warning me-2" style="width:15px"></i> <a href="tel:${app.phone}" class="text-decoration-none text-muted">${app.phone || '-'}</a></div>
+                <div class="d-flex align-items-center text-muted small mb-2"><i class="fa-solid fa-envelope text-warning me-2" style="width:15px"></i> <span class="text-truncate" style="max-width: 200px;">${app.email}</span></div>
                 
-                <div class="text-box">
-                  <strong><i class="fa-solid fa-star text-warning me-1"></i> ماذا يمكنك التقديم لطموح؟</strong>
-                  ${app.skills || 'لم يذكر'}
+                <div class="bg-light p-2 rounded border-start border-3 border-warning small mb-2">
+                  <strong class="d-block mb-1 text-dark">ماذا سيقدم لطموح؟</strong>
+                  <span class="text-muted">${app.skills || 'لم يذكر'}</span>
                 </div>
-                <div class="text-box">
-                  <strong><i class="fa-solid fa-circle-question text-primary me-1"></i> لماذا تريد الإنضمام؟</strong>
-                  ${app.reason || 'لم يذكر'}
+                <div class="bg-light p-2 rounded border-start border-3 border-primary small mb-3">
+                  <strong class="d-block mb-1 text-dark">سبب الانضمام:</strong>
+                  <span class="text-muted">${app.reason || 'لم يذكر'}</span>
                 </div>
 
-                <div class="d-flex justify-content-between align-items-center mt-auto pt-2">
-                  <span class="badge bg-dark rounded-pill py-2 px-3" title="عدد ساعات الالتزام الأسبوعي"><i class="fa-regular fa-clock me-1"></i> ${app.hours || '-'}</span>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge bg-dark rounded-pill py-2 px-3"><i class="fa-regular fa-clock me-1"></i> ${app.hours || '-'}</span>
                   ${portfolioBtn}
                 </div>
               </div>
 
-              <div class="action-area">
+              <div class="bg-light p-3 border-top">
                 <label class="form-label text-muted small fw-bold mb-1">توجيه واعتماد فرع:</label>
-                <select class="form-select mb-3 border-2" id="branch-${app.rowId}">
-                  <option value="مونتاج">🎬 قسم المونتاج</option>
-                  <option value="تصميم">🎨 قسم التصميم</option>
-                  <option value="ميديا">📱 فرع ميديا</option>
-                  <option value="تقني">💻 الفريق التقني</option>
-                  <option value="متطوعين">🤝 فرع المتطوعين</option>
-                  <option value="بودكاست">🎙️ فرع البودكاست (التعليق)</option>
-                  <option value="كتابة">✍️ فرع الكتابة والسكريبت</option>
+                <select class="form-select form-select-sm mb-2" id="branch-${app.rowId}">
+                  <option value="مونتاج">🎬 المونتاج</option>
+                  <option value="تصميم">🎨 التصميم</option>
+                  <option value="ميديا">📱 الميديا</option>
+                  <option value="تقني">💻 التقني</option>
+                  <option value="متطوعين">🤝 المتطوعين</option>
+                  <option value="بودكاست">🎙️ البودكاست</option>
+                  <option value="كتابة">✍️ الكتابة</option>
                 </select>
-                <button class="btn btn-accept" onclick="processApproval('${app.email}', '${app.name}', ${app.rowId})">
-                  اعتماد وقبول العضو فوراً
+                <button class="btn btn-accept btn-sm py-2 mt-1" onclick="processApproval('${app.email}', '${app.name}', ${app.rowId})">
+                  قبول واعتماد العضو
                 </button>
               </div>
             </div>
@@ -282,14 +359,14 @@
       const branchValue = branchSelect.value;
 
       Swal.fire({
-        title: 'تأكيد إجراء القبول',
-        html: `هل أنت متأكد من قبول المترشح(ة) <b>${name}</b> وتوجيهه(ا) إلى <b>${branchText}</b>؟<br><small class="text-success fw-bold">سيقوم النظام بإرسال البريد الترحيبي متضمناً رابط التلغرام المناسب تلقائياً.</small>`,
+        title: 'تأكيد القبول',
+        html: `هل أنت متأكد من توجيه <b>${name}</b> إلى <b>${branchText}</b>؟`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: '#ff6600',
         cancelButtonColor: '#0b1a30',
         confirmButtonText: 'نعم، أرسل القبول',
-        cancelButtonText: 'إلغاء الإجراء'
+        cancelButtonText: 'إلغاء'
       }).then((result) => {
         if (result.isConfirmed) {
           Swal.fire({ title: 'جاري إرسال البريد...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
@@ -297,40 +374,40 @@
           callAPI("sendAcceptanceEmail", { email: email, name: name, branch: branchValue })
             .then(function(response) {
               Swal.fire({ icon: 'success', title: 'تم بنجاح!', text: response, confirmButtonColor: '#0b1a30' });
-              
               const cardRow = document.getElementById(`row-${rowId}`);
               cardRow.style.transition = "all 0.4s ease";
               cardRow.style.opacity = "0";
               cardRow.style.transform = "scale(0.9)";
               setTimeout(() => cardRow.remove(), 400);
             })
-            .catch(err => {
-              Swal.fire({ icon: 'error', title: 'حدث خطأ ما', text: err.message });
-            });
+            .catch(err => Swal.fire({ icon: 'error', title: 'خطأ', text: err.message }));
         }
       });
     }
 
     function handleMeetingSubmit(e) {
       e.preventDefault();
+      
+      // دمج الحقول الجديدة لتتوافق مع نظامك القديم في Apps Script
+      const mergedAttendance = `حاضرون: ${document.getElementById('attendancePresent').value}\nغائبون: ${document.getElementById('attendanceAbsent').value}`;
+      const mergedNotes = `الأجندة: ${document.getElementById('agenda').value}\n\nالقرارات: ${document.getElementById('notes').value}`;
+      
       const mData = {
         evaluatorName: document.getElementById('evaluatorName').value,
         squadName: document.getElementById('squadName').value,
-        attendance: document.getElementById('attendance').value,
-        notes: document.getElementById('notes').value
+        attendance: mergedAttendance,
+        notes: mergedNotes
       };
 
-      Swal.fire({ title: 'جاري تدوين الاجتماع وحفظه بالخلفية...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'جاري الحفظ...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
 
       callAPI("saveMeetingMinutes", { meetingData: mData })
         .then(function(res) {
-          Swal.fire({ icon: 'success', title: 'عملية ناجحة!', text: res, timer: 2500, showConfirmButton: false });
+          Swal.fire({ icon: 'success', title: 'تم الحفظ!', timer: 2500, showConfirmButton: false });
           document.getElementById('meetingForm').reset();
-          ['p-evaluator', 'p-squad', 'p-attendance', 'p-notes'].forEach(id => document.getElementById(id).innerText = '...');
+          ['p-evaluator', 'p-squad', 'p-present', 'p-absent', 'p-agenda', 'p-notes'].forEach(id => document.getElementById(id).innerText = '...');
         })
-        .catch(err => {
-          Swal.fire({ icon: 'error', title: 'فشل في الحفظ', text: err.message });
-        });
+        .catch(err => Swal.fire({ icon: 'error', title: 'فشل في الحفظ', text: err.message }));
     }
 
     function generatePDF() {
@@ -339,16 +416,19 @@
       const dateStr = new Date().toLocaleDateString('en-GB').replace(/\//g, '-');
       
       const opt = {
-        margin:       0,
-        filename:     `تقرير_اجتماع_طموح_${squad}_${dateStr}.pdf`,
-        image:        { type: 'jpeg', quality: 1 },
-        html2canvas:  { scale: 2 },
+        margin:       [-5, 0, 0, 0],
+        filename:     `تقرير_اجتماع_${squad}_${dateStr}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
         jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
-      Swal.fire({ title: 'جاري إنشاء مستند الـ PDF وتنزيله...', timer: 1500, didOpen: () => Swal.showLoading() });
+      Swal.fire({ title: 'جاري إنشاء الـ PDF...', timer: 1500, didOpen: () => Swal.showLoading() });
       html2pdf().set(opt).from(element).save();
     }
+    
+    // اجعل تاب المتابعة هو الافتراضي عند فتح الصفحة لتجنب طلب الباسورد فوراً
+    window.onload = () => executeTabSwitch('meetings');
   </script>
 </body>
 </html>
